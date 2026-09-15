@@ -40,7 +40,9 @@ runs:
     run: |
       set -euo pipefail
       if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-        VERSION=$(jq -er '.version' package.json)
+        # fall back to the tag name when package.json has no version field
+        VERSION=$(jq -r '.version // empty' package.json)
+        VERSION="${VERSION:-${GITHUB_REF#refs/tags/}}"
       elif [[ "${GITHUB_REF}" == refs/heads/release/* ]]; then
         VERSION=staging
       else
