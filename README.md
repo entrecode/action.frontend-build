@@ -10,6 +10,7 @@ deploy:
     
     permissions:
       contents: read
+      packages: read   # npm.pkg.github.com with the GITHUB_TOKEN
 
     needs: build
 
@@ -18,7 +19,6 @@ deploy:
       id: build-frontend-action
       uses: entrecode/action.frontend-build@latest
       with:
-        PAT: ${{ secrets.PAT }}
         NODE_VERSION: ${{ vars.NODE_VERSION }}      # optional - default is 'latest'
         WORKING_DIRECTORY: ${{ vars.WORKING_DIRECTORY }}
         BUCKET_NAME: ${{ vars.BUCKET_NAME }}
@@ -27,14 +27,14 @@ deploy:
 
 ## inputs
 
-All inputs are requried to run the action
 
 | Name                | Type     | Description                                                                                                                |
 |---------------------|----------|----------------------------------------------------------------------------------------------------------------------------|
-| `PAT`               | String   | Personal Access Token as GitHub secret                                                                                     |
+| `NPM_TOKEN`         | String   | Optional. Token for `npm.pkg.github.com`. Default: the `GITHUB_TOKEN` of the run                                           |
+| `PAT`               | String   | Deprecated. Used for `npm.pkg.github.com` only if `NPM_TOKEN` is empty                                                     |
 | `NODE_VERSION`      | String   | NODE_VERSION for Project - default is `latest`. Examples: 16.x, 10.15.1, >=10.15.0, lts/Hydrogen, 16-nightly, latest, node |
 | `WORKING_DIRECTORY` | String   | WORKING_DIRECTORY of the project. Examples: `apps/app_name/admin`, `admin`                                                 |
 | `BUCKET_NAME`       | String   | Default-Name of the s3 bucket without `-stage` or `-prod`                                                                  |
 | `OUTPUT_PATH`       | String   | OUTPUT_PATH of the build - default is `dist`                                                                               |
 
-`PAT` is defined in GitHub as action-secrets. `NODE_VERSION`, `WORKING_DIRECTORY`, `BUCKET_NAME` and `OUTPUT_PATH` are defined in GitHub as action-variables. `NODE_VERSION` and `OUTPUT_PATH` are not required.
+Private `@entrecode` packages are read with the `GITHUB_TOKEN`: the job needs `packages: read`, and a private package from another repo must grant this repo read access (package settings → "Manage Actions access"). `NODE_VERSION`, `WORKING_DIRECTORY`, `BUCKET_NAME` and `OUTPUT_PATH` are defined in GitHub as action-variables. `NODE_VERSION` and `OUTPUT_PATH` are not required.
