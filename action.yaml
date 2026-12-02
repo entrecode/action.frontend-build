@@ -3,11 +3,11 @@ description: 'build and push to s3'
 
 inputs:
   PAT:
-    description: 'Deprecated, use NPM_TOKEN. Token for npm.pkg.github.com, only used if NPM_TOKEN is empty'
+    description: 'Deprecated and ignored (v15). Use NPM_TOKEN'
     required: false
     default: ''
   NPM_TOKEN:
-    description: 'Token for npm.pkg.github.com (private @entrecode packages). Empty = PAT, then the GITHUB_TOKEN of the run (the job needs packages: read and the package must grant the repo access)'
+    description: 'Token for npm.pkg.github.com (private @entrecode packages). Empty = the GITHUB_TOKEN of the run (the job needs packages: read and the package must grant the repo access)'
     required: false
     default: ''
   NODE_VERSION:
@@ -68,7 +68,7 @@ runs:
 
   - name: Authenticate with private NPM package
     env:
-      NPM_TOKEN: ${{ inputs.NPM_TOKEN || inputs.PAT || github.token }}
+      NPM_TOKEN: ${{ inputs.NPM_TOKEN || github.token }}
     run: |
       echo "@entrecode:registry=https://npm.pkg.github.com/" > ./.npmrc
       echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" >> ./.npmrc

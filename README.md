@@ -31,7 +31,7 @@ deploy:
 | Name                | Type     | Description                                                                                                                |
 |---------------------|----------|----------------------------------------------------------------------------------------------------------------------------|
 | `NPM_TOKEN`         | String   | Optional. Token for `npm.pkg.github.com`. Default: the `GITHUB_TOKEN` of the run                                           |
-| `PAT`               | String   | Deprecated. Used for `npm.pkg.github.com` only if `NPM_TOKEN` is empty                                                     |
+| `PAT`               | String   | Deprecated and ignored (v15)                                                                                               |
 | `NODE_VERSION`      | String   | NODE_VERSION for Project - default is `latest`. Examples: 16.x, 10.15.1, >=10.15.0, lts/Hydrogen, 16-nightly, latest, node |
 | `WORKING_DIRECTORY` | String   | WORKING_DIRECTORY of the project. Examples: `apps/app_name/admin`, `admin`                                                 |
 | `BUCKET_NAME`       | String   | Default-Name of the s3 bucket without `-stage` or `-prod`                                                                  |
